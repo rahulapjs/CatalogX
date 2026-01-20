@@ -27,60 +27,60 @@ export const RegisterPage = () => {
     };
 
     return (
-        <div>
+        <div style={{ backgroundColor: 'var(--bg-main)', minHeight: '100vh' }}>
             <Navbar />
-            <div className="container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 'calc(100vh - 120px)' }}>
+            <div className="container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingTop: '4rem', paddingBottom: '4rem' }}>
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="glass-card"
-                    style={{ padding: '3rem', width: '100%', maxWidth: '450px' }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="card"
+                    style={{ padding: '2.5rem', width: '100%', maxWidth: '440px', boxShadow: 'var(--shadow-lg)' }}
                 >
-                    <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                        <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.5rem' }}>Create Account</h2>
-                        <p style={{ color: 'var(--text-secondary)' }}>Get started with CatalogX today</p>
+                    <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+                        <h2 style={{ fontSize: '1.875rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>Create Account</h2>
+                        <p style={{ color: 'var(--text-secondary)' }}>Get started with CatalogX for free</p>
                     </div>
 
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Email Address</label>
+                            <label className="label">Email Address</label>
                             <div style={{ position: 'relative' }}>
-                                <Mail size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                                <Mail size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                                 <input
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
-                                    placeholder="name@company.com"
-                                    style={{ paddingLeft: '3rem' }}
+                                    placeholder="you@example.com"
+                                    style={{ paddingLeft: '2.75rem' }}
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Password</label>
+                            <label className="label">Password</label>
                             <div style={{ position: 'relative' }}>
-                                <Lock size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                                <Lock size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                                 <input
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     required
                                     placeholder="Min. 6 characters"
-                                    style={{ paddingLeft: '3rem' }}
+                                    style={{ paddingLeft: '2.75rem' }}
                                 />
                             </div>
                         </div>
 
-                        {error && <p style={{ color: 'var(--error)', fontSize: '0.9rem', textAlign: 'center' }}>{error}</p>}
+                        {error && <p style={{ color: 'var(--error)', fontSize: '0.875rem', textAlign: 'center', fontWeight: 500 }}>{error}</p>}
 
-                        <button type="submit" disabled={loading} className="btn-primary" style={{ width: '100%', padding: '1rem' }}>
+                        <button type="submit" disabled={loading} className="btn btn-primary" style={{ height: '48px' }}>
                             {loading ? <Loader2 className="animate-spin" /> : <><UserPlus size={20} /> Create Account</>}
                         </button>
                     </form>
 
-                    <p style={{ marginTop: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
-                        Already have an account? <Link to="/login" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>Sign in</Link>
+                    <p style={{ marginTop: '2rem', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                        Already have an account? <Link to="/login" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>Sign in</Link>
                     </p>
                 </motion.div>
             </div>
