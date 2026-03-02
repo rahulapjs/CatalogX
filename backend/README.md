@@ -10,6 +10,27 @@ Node.js + Express API for CatalogX.
 - **Auth**: JWT + Bcryptjs
 - **Validation**: Zod
 
+## Backend Architecture
+```mermaid
+graph TD
+    Request[HTTP Request]
+    Router[Express Router]
+    Auth[Middleware - Auth]
+    Validators[Middleware - Zod Validation]
+    Controller[Controllers]
+    Service[Services]
+    Database[(PostgreSQL)]
+    Redis[(Redis Cache)]
+
+    Request --> Router
+    Router --> Auth
+    Auth --> Validators
+    Validators --> Controller
+    Controller --> Service
+    Service --> Database
+    Service --> Redis
+```
+
 ## Getting Started
 
 1. `cd backend`
