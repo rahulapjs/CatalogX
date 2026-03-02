@@ -10,6 +10,23 @@ Modern glassmorphism UI for CatalogX.
 - **Animations**: Framer Motion
 - **API Client**: Axios
 
+## Frontend Architecture
+```mermaid
+graph TD
+    App[App Container]
+    AuthProvider[Auth Context Provider]
+    AppRouter[React Router]
+    GlassLayout[Layout - Glassmorphism]
+    Pages[Pages - Home, Auth, Catalog]
+    Components[Components - GlassCard, Navbar, Form]
+
+    App --> AuthProvider
+    AuthProvider --> AppRouter
+    AppRouter --> GlassLayout
+    GlassLayout --> Pages
+    Pages --> Components
+```
+
 ## Getting Started
 
 1. `cd frontend`
